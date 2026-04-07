@@ -6,25 +6,22 @@
 }
 
 :root {
-  --brand-black: rgb(0, 0, 0);
-  --brand-white: rgb(255, 255, 255);
-  --passionate-red: rgb(255, 0, 59);
-  --eternal-gold: rgb(227, 166, 53);
+  --brand-black: #111111;
+  --brand-white: #ffffff;
+  --passionate-red: #ff003b;
+  --eternal-gold: #e3a335;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --border-soft: rgba(17, 17, 17, 0.12);
+  --shadow-lg: 0 24px 60px rgba(17, 17, 17, 0.12);
+  --shadow-sm: 0 10px 30px rgba(17, 17, 17, 0.08);
   --font-header-bold:
-    "Halesworth eText Bold", "Halesworth eText Medium", "Helvetica Neue",
-    Helvetica, Arial, sans-serif;
+    "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-header-medium:
-    "Halesworth eText Medium", "Halesworth eText Bold", "Helvetica Neue",
-    Helvetica, Arial, sans-serif;
-  --font-body-reg:
-    "Helvetica Now Display W05 Reg", "Helvetica Now Display W05 Lt",
-    "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body-lt:
-    "Helvetica Now Display W05 Lt", "Helvetica Now Display W05 Reg",
-    "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body-bd:
-    "Helvetica Now Display W05 Bd", "Helvetica Now Display W05 Reg",
-    "Helvetica Neue", Helvetica, Arial, sans-serif;
+    "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body-reg: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body-lt: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body-bd: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 /* —— body + fonts —— */
@@ -32,79 +29,150 @@ body {
   font-family: var(--font-body-reg);
   font-weight: 400;
   color: var(--brand-black);
-  background: var(--brand-white);
+  background:
+    radial-gradient(circle at top, rgba(200, 164, 106, 0.18), transparent 34%),
+    linear-gradient(180deg, #f9f6f2 0%, #f3efeb 55%, #ece7e1 100%);
   display: flex;
   justify-content: center;
+  min-height: 100vh;
+  padding: 28px 0 40px;
 }
 
 .page-wrapper {
-  width: 90%;
-  max-width: 900px;
+  width: min(92vw, 980px);
 }
 
 .logo-wrap {
   display: flex;
   justify-content: center;
-  padding-top: 24px;
+  padding-top: 12px;
 }
 
 .brand-logo {
-  width: min(240px, 70%);
+  width: min(220px, 64%);
   height: auto;
+  filter: drop-shadow(0 10px 20px rgba(17, 17, 17, 0.1));
 }
 
 /* header */
 .site-header {
   text-align: center;
-  padding-top: 24px;
+  padding-top: 18px;
 }
 
 .site-title {
   font-family: var(--font-header-bold);
-  font-size: 22px;
+  font-size: clamp(1.9rem, 2.8vw, 2.8rem);
   font-weight: 700;
-  margin-bottom: 10px;
-  color: var(--eternal-gold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--brand-black);
+}
+
+.site-header::after {
+  content: "";
+  display: block;
+  width: 92px;
+  height: 3px;
+  margin: 14px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--passionate-red),
+    var(--eternal-gold),
+    transparent
+  );
 }
 
 /* chat window */
 .chatbox {
-  margin: 40px 0;
+  margin: 34px 0;
 }
 
 .chat-window {
   font-family: var(--font-body-reg);
   font-weight: 400;
-  height: 360px;
-  border: 2px solid var(--brand-black);
-  padding: 20px;
-  font-size: 18px;
-  line-height: 1.5;
+  height: min(68vh, 640px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid var(--border-soft);
+  border-radius: 28px;
+  padding: 24px;
+  font-size: 16px;
+  line-height: 1.6;
   overflow-y: auto;
-  background: var(--brand-white);
+  background: var(--surface);
   color: var(--brand-black);
   white-space: pre-line;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(18px);
 }
 
 /* messages */
 .msg {
-  margin-bottom: 14px;
+  max-width: min(78%, 680px);
+  padding: 14px 16px;
+  border-radius: 22px;
   line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  white-space: normal;
+  box-shadow: var(--shadow-sm);
 }
 
 .msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #ef3d68 0%, #d81f52 100%);
+  color: var(--brand-white);
+  border-bottom-right-radius: 8px;
+}
+
+.msg.assistant {
+  align-self: flex-start;
+  background: var(--surface-strong);
+  color: var(--brand-black);
+  border: 1px solid var(--border-soft);
+  border-bottom-left-radius: 8px;
+}
+
+.msg-label {
+  font-family: var(--font-header-medium);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.msg-text {
+  font-family: var(--font-body-reg);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.msg.user .msg-label,
+.msg.user .msg-text {
+  color: var(--brand-white);
+}
+
+.msg.assistant .msg-label {
+  color: var(--eternal-gold);
+}
+
+.msg.assistant .msg-text {
   color: var(--brand-black);
 }
 
-.msg.ai {
-  color: var(--passionate-red);
-}
-
 .loading-indicator {
+  align-self: flex-start;
   font-family: var(--font-header-bold);
-  font-size: 20px;
-  letter-spacing: 0.14em;
-  color: var(--eternal-gold);
+  font-size: 0.88rem;
+  letter-spacing: 0.2em;
+  color: var(--brand-black);
+  background: rgba(255, 255, 255, 0.78);
   animation: loreal-fade 1.2s ease-in-out infinite;
 }
 
@@ -123,58 +191,72 @@ body {
 .chat-form {
   display: flex;
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 .chat-form input {
   font-family: var(--font-body-lt);
-  font-weight: 300;
+  font-weight: 400;
   flex: 1;
-  padding: 12px;
-  border: 2px solid var(--brand-black);
-  background: var(--brand-white);
+  padding: 16px 18px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
   color: var(--brand-black);
-  font-size: 18px;
+  font-size: 1rem;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(12px);
 }
 
 .chat-form input::placeholder {
-  color: #6f6f6f;
+  color: #8f8a84;
 }
 
 .chat-form input:focus {
-  outline: 2px solid var(--passionate-red);
-  outline-offset: 2px;
+  outline: none;
+  border-color: rgba(230, 30, 77, 0.5);
+  box-shadow:
+    0 0 0 4px rgba(230, 30, 77, 0.14),
+    var(--shadow-sm);
 }
 
 .chat-form button {
   font-family: var(--font-body-bd);
   font-weight: 700;
-  font-size: 18px;
-  background: var(--passionate-red);
+  font-size: 1rem;
+  background: linear-gradient(135deg, var(--passionate-red) 0%, #c80032 100%);
   color: var(--brand-white);
   border: none;
-  padding: 12px;
-  width: 48px;
-  height: 48px;
+  padding: 12px 18px;
+  min-width: 58px;
+  height: 54px;
+  border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.3s;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
 }
 
 .chat-form button .material-icons {
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .chat-form button:hover {
-  background: var(--eternal-gold);
-  color: var(--brand-black);
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #ff2a62 0%, var(--passionate-red) 100%);
+  box-shadow: 0 14px 32px rgba(230, 30, 77, 0.22);
 }
 
 .chat-form button:focus {
-  outline: 2px solid var(--brand-white);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow:
+    0 0 0 4px rgba(230, 30, 77, 0.18),
+    var(--shadow-sm);
 }
 
 /* visually hidden */
@@ -194,10 +276,10 @@ body {
 .site-footer {
   font-family: var(--font-body-reg);
   font-weight: 400;
-  margin: 60px 0 40px;
+  margin: 44px 0 24px;
   text-align: center;
   font-size: 14px;
-  color: var(--brand-black);
+  color: rgba(17, 17, 17, 0.7);
 }
 
 .site-footer nav {
@@ -206,12 +288,54 @@ body {
 
 .site-footer a {
   font-family: var(--font-header-medium);
-  font-weight: 500;
-  margin: 0 8px;
-  color: var(--eternal-gold);
+  font-weight: 600;
+  margin: 0 10px;
+  color: var(--brand-black);
   text-decoration: none;
+  position: relative;
 }
 
 .site-footer a:hover {
   color: var(--passionate-red);
+}
+
+.site-footer a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.site-footer a:hover::after {
+  transform: scaleX(1);
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 16px 0 24px;
+  }
+
+  .chat-window {
+    padding: 18px;
+    border-radius: 22px;
+    height: min(72vh, 600px);
+  }
+
+  .msg {
+    max-width: 88%;
+  }
+
+  .chat-form {
+    flex-direction: column;
+  }
+
+  .chat-form button {
+    width: 100%;
+  }
 }
