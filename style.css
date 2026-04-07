@@ -5,10 +5,34 @@
   padding: 0;
 }
 
+:root {
+  --brand-black: rgb(0, 0, 0);
+  --brand-white: rgb(255, 255, 255);
+  --passionate-red: rgb(255, 0, 59);
+  --eternal-gold: rgb(227, 166, 53);
+  --font-header-bold:
+    "Halesworth eText Bold", "Halesworth eText Medium", "Helvetica Neue",
+    Helvetica, Arial, sans-serif;
+  --font-header-medium:
+    "Halesworth eText Medium", "Halesworth eText Bold", "Helvetica Neue",
+    Helvetica, Arial, sans-serif;
+  --font-body-reg:
+    "Helvetica Now Display W05 Reg", "Helvetica Now Display W05 Lt",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body-lt:
+    "Helvetica Now Display W05 Lt", "Helvetica Now Display W05 Reg",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body-bd:
+    "Helvetica Now Display W05 Bd", "Helvetica Now Display W05 Reg",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
 /* —— body + fonts —— */
 body {
-  font-family: "Montserrat", Arial, Helvetica, sans-serif;
-  color: #333;
+  font-family: var(--font-body-reg);
+  font-weight: 400;
+  color: var(--brand-black);
+  background: var(--brand-white);
   display: flex;
   justify-content: center;
 }
@@ -18,16 +42,29 @@ body {
   max-width: 900px;
 }
 
+.logo-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.brand-logo {
+  width: min(240px, 70%);
+  height: auto;
+}
+
 /* header */
 .site-header {
   text-align: center;
-  padding-top: 50px;
+  padding-top: 24px;
 }
 
 .site-title {
+  font-family: var(--font-header-bold);
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 700;
   margin-bottom: 10px;
+  color: var(--eternal-gold);
 }
 
 /* chat window */
@@ -36,13 +73,16 @@ body {
 }
 
 .chat-window {
+  font-family: var(--font-body-reg);
+  font-weight: 400;
   height: 360px;
-  border: 1px solid #000;
+  border: 2px solid var(--brand-black);
   padding: 20px;
   font-size: 18px;
   line-height: 1.5;
   overflow-y: auto;
-  background: #fafafa;
+  background: var(--brand-white);
+  color: var(--brand-black);
   white-space: pre-line;
 }
 
@@ -53,11 +93,30 @@ body {
 }
 
 .msg.user {
-  color: #000;
+  color: var(--brand-black);
 }
 
 .msg.ai {
-  color: #666666;
+  color: var(--passionate-red);
+}
+
+.loading-indicator {
+  font-family: var(--font-header-bold);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--eternal-gold);
+  animation: loreal-fade 1.2s ease-in-out infinite;
+}
+
+@keyframes loreal-fade {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 /* input row */
@@ -68,21 +127,31 @@ body {
 }
 
 .chat-form input {
+  font-family: var(--font-body-lt);
+  font-weight: 300;
   flex: 1;
   padding: 12px;
-  border: 1px solid #ccc;
+  border: 2px solid var(--brand-black);
+  background: var(--brand-white);
+  color: var(--brand-black);
   font-size: 18px;
 }
 
+.chat-form input::placeholder {
+  color: #6f6f6f;
+}
+
 .chat-form input:focus {
-  outline: 2px solid #000;
+  outline: 2px solid var(--passionate-red);
   outline-offset: 2px;
 }
 
 .chat-form button {
+  font-family: var(--font-body-bd);
+  font-weight: 700;
   font-size: 18px;
-  background: #000;
-  color: #fff;
+  background: var(--passionate-red);
+  color: var(--brand-white);
   border: none;
   padding: 12px;
   width: 48px;
@@ -99,11 +168,12 @@ body {
 }
 
 .chat-form button:hover {
-  background: #666666;
+  background: var(--eternal-gold);
+  color: var(--brand-black);
 }
 
 .chat-form button:focus {
-  outline: 2px solid #000;
+  outline: 2px solid var(--brand-white);
   outline-offset: 2px;
 }
 
@@ -122,10 +192,12 @@ body {
 
 /* footer */
 .site-footer {
+  font-family: var(--font-body-reg);
+  font-weight: 400;
   margin: 60px 0 40px;
   text-align: center;
   font-size: 14px;
-  color: #666;
+  color: var(--brand-black);
 }
 
 .site-footer nav {
@@ -133,11 +205,13 @@ body {
 }
 
 .site-footer a {
+  font-family: var(--font-header-medium);
+  font-weight: 500;
   margin: 0 8px;
-  color: #000;
+  color: var(--eternal-gold);
   text-decoration: none;
 }
 
 .site-footer a:hover {
-  color: #666666;
+  color: var(--passionate-red);
 }
